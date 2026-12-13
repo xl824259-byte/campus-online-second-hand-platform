@@ -61,7 +61,8 @@ return Map.of("user",safe(userservice.Update(id,u.name(),u.Address(),u.birthday(
     public record updatepassword(@NotBlank @Size(max=40) String oldpassword,@NotBlank String newpassword){
     }
     @PutMapping("/updatepassword/{id}")
-  public void conUpdatepassword(long id,@Valid @RequestBody updatepassword up){
+  public Map<String,String> conUpdatepassword(long id,@Valid @RequestBody updatepassword up){
         userservice.updatePassword(id,up.oldpassword,up.newpassword);
+      return Map.of("message","密码修改成功");
     }
 }

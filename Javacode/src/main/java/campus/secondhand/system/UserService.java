@@ -38,7 +38,7 @@ public class UserService {
 
     public User sLogin(String account, String password) {
         User user = mapper.selectByAccount(account);
-        if (!encoder.matches(password, user.getHashpassword())) {
+        if (user==null||!encoder.matches(password, user.getHashpassword())) {
             throw new IllegalArgumentException("账号或密码错误");
         }
         if (!"ACTIVE".equals(user.getStatus())) {

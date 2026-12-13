@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 
 @TableName("user")
@@ -19,6 +20,8 @@ public class User{
     private String address;
     private LocalDate birthday;
     private String status;
+    private LocalDateTime createdtime;
+    private LocalDateTime updatedtime;
     public void setId(long id){
         this.id=id;
     }
@@ -68,5 +71,9 @@ public class User{
     public String getStatus(){
         return status;
     }
+    public void setCreatedtime(LocalDateTime createdtime){
+        this.createdtime=createdtime;
+    }
+    public LocalDateTime getCreatedtime(){return createdtime;}
 
 }
