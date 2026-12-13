@@ -17,7 +17,7 @@ public class UserService {
     }
 
     @Transactional
-    public User register(String account, String password, String name, String phone, String email, String address,
+    public User serviceRegister(String account, String password, String name, String phone, String email, String address,
                          LocalDate birthday) {
         long count = mapper.selectCountByAccount(account);
         if (count > 0) {
@@ -36,7 +36,7 @@ public class UserService {
         return user;
     }
 
-    public String Login(String account, String password) {
+    public User sLogin(String account, String password) {
         User user = mapper.selectByAccount(account);
         if (!encoder.matches(password, user.getHashpassword())) {
             throw new IllegalArgumentException("账号或密码错误");
@@ -44,7 +44,7 @@ public class UserService {
         if (!"ACTIVE".equals(user.getStatus())) {
             throw new IllegalArgumentException("该账户不可用");
         }
-        return "欢迎回来" + user.getName();
+        return user;
     }
 
     public User Profile(long id) {
@@ -54,9 +54,17 @@ public class UserService {
         }
         return user;
     }
-
+public User Update(long id,String name,
+                   String address,LocalDate birthday){
+ User user=mapper.selectById(id);
+ user.setName(name);
+ user.setAddress(address);
+ user.setBirthday(birthday);
+ mapper.updateById(user);
+ return Profile(id);
+}
     public void  updatePassword(long id,String oldpassword,String  newpassword){
-        User user=mapper.selectById(id);
+        User user=Profile(id);
        if(!encoder.matches(oldpassword,user.getHashpassword())){
            throw new IllegalArgumentException("密码错误");
        }
