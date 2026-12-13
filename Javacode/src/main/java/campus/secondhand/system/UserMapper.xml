@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="campus.secondhand.system.UserMapper">
+    <select id="selectCountByAccount">
+        select count(user_account)
+        from user
+        where user_account=#{account}
+    </select>
+<select id="selectByAccount">
+    select *
+    from user
+    where account=#{account} or email=#{account}
+</select>
+
+
+
+</mapper>
